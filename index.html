@@ -6,29 +6,44 @@
 <meta name="theme-color" content="#102b56">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AI 눈도우미">
-<title>AI 눈도우미 3.0 | 음성 상품 인식</title>
+<meta name="description" content="상품을 촬영하면 학습된 음료 8종 중 하나로 분류하고 한국어 음성으로 안내하는 접근성 실습 프로토타입">
+<title>AI 눈도우미 4.0 | 음성 상품 인식</title>
 <style>
-:root{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#14233a;background:#edf3fc}*{box-sizing:border-box}body{margin:0}main{max-width:600px;margin:auto;padding:26px 18px 55px}h1{font-size:clamp(29px,7vw,39px);margin:6px 0 10px}h2{font-size:23px;margin:0 0 14px}p{line-height:1.65}.sub{font-size:18px;margin:0 0 22px;color:#344862}.panel{background:#fff;border-radius:22px;padding:21px;box-shadow:0 5px 20px #17255414;margin:16px 0}.status{padding:16px;border-radius:14px;background:#eaf2ff;font-size:19px;font-weight:750;line-height:1.6}button,.upload{display:flex;align-items:center;justify-content:center;width:100%;min-height:74px;border:0;border-radius:17px;font-size:22px;font-weight:800;cursor:pointer;margin:14px 0;background:#1156d9;color:#fff;text-align:center;padding:13px 15px;touch-action:manipulation}.secondary{background:#e7efff;color:#123b86}.outline{background:#fff;border:3px solid #a4b8d8;color:#173c7d}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,.upload:focus-visible,a:focus-visible{outline:4px solid #ffae2b;outline-offset:4px}.file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}img{display:none;width:100%;max-height:350px;object-fit:contain;background:#f8fafc;border-radius:14px;margin:14px 0}.result{font-size:32px;font-weight:900;margin:10px 0;overflow-wrap:anywhere}.muted{color:#52627a;font-size:15px}.warning{background:#fff4e3;border-left:5px solid #e5a128;padding:15px;border-radius:10px}.note{font-size:15px;color:#455671}footer{font-size:13px;color:#52627a;line-height:1.7}#analyze{display:none}#start{background:#103d85}#start[hidden]{display:none}.hint{font-size:17px;font-weight:700;color:#203d68}#photo:focus-visible+.upload{outline:4px solid #ffae2b;outline-offset:4px}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+:root{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#eef3fc;color:#14253d;color-scheme:light}*{box-sizing:border-box}body{margin:0}main{max-width:620px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom))}h1{font-size:clamp(30px,7.4vw,42px);margin:2px 0 10px}h2{font-size:24px;margin:0 0 12px}p{line-height:1.65}.intro{font-size:17px;color:#3b4d67;margin:0 0 16px}.card{background:#fff;padding:19px;border-radius:23px;box-shadow:0 5px 20px #1d335914;margin:15px 0}.button{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:68px;padding:14px;border:0;border-radius:16px;font:800 21px/1.35 inherit;background:#1354c6;color:#fff;cursor:pointer;margin:11px 0;touch-action:manipulation}.button.secondary{background:#e5eeff;color:#153f86}.button.outline{background:#fff;color:#17417f;border:2px solid #8da9d2}.button:disabled{opacity:.55;cursor:not-allowed}.button:focus-visible,a:focus-visible,.capture-stage:focus-visible,input:focus-visible{outline:4px solid #ffa41c;outline-offset:3px}.status{padding:15px;background:#e9f1ff;border-radius:14px;font-weight:750;font-size:18px;line-height:1.55;margin:13px 0}.instructions{font-size:16px;line-height:1.65;color:#223e62}.capture-stage{position:relative;width:100%;aspect-ratio:1/1;border:3px solid #2b568f;border-radius:20px;overflow:hidden;background:#17243b;color:#fff;display:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}.capture-stage.active{display:block}.capture-stage video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}.capture-stage::after{content:"";position:absolute;inset:16%;border:2px solid #ffffffb0;border-radius:18px;pointer-events:none}.camera-hint{position:absolute;left:10px;right:10px;bottom:10px;text-align:center;padding:12px 10px;background:#081527cf;border-radius:12px;font-size:18px;font-weight:800;pointer-events:none}.camera-idle{border-radius:18px;background:#e7effe;padding:17px;text-align:center;font-weight:650;color:#2b4973}.small{font-size:14px;color:#53637b;line-height:1.65}.result{font-size:32px;font-weight:900;overflow-wrap:anywhere;margin:10px 0}.result-detail{font-size:18px;line-height:1.65}.warning{border-left:5px solid #dfa027;background:#fff4df;border-radius:10px;padding:15px;font-size:15px;line-height:1.7}.hidden{display:none!important}#snapshot{width:100%;max-height:300px;object-fit:contain;border-radius:13px;background:#eff4fd;margin:10px 0}#captureCanvas{display:none}.settings{display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px;font-weight:700}.settings input{width:24px;height:24px;accent-color:#1354c6}footer{color:#52627b;font-size:13px;line-height:1.7;margin-top:18px}a{color:#104da8;font-weight:700}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body><main>
-<h1>👁️ AI 눈도우미 3.0</h1>
-<p class="sub">상품을 촬영하면 이름을 음성으로 안내합니다.<br>학습된 음료 8종을 구별하는 실습용 시범 서비스입니다.</p>
-<section class="panel" aria-labelledby="guideTitle"><h2 id="guideTitle">시작하기</h2>
-<button id="start" type="button">🔊 음성 안내 시작</button>
-<div id="status" class="status" role="status" aria-live="polite" aria-atomic="true">AI 모델을 준비하고 있습니다…</div>
-<p class="hint">① 아래의 큰 버튼을 눌러 사진을 촬영하세요.<br>② 사진을 선택하면 자동으로 인식합니다.<br>③ 결과를 음성으로 알려드립니다.</p>
-<input id="photo" class="file-input" type="file" accept="image/*" capture="environment" aria-label="상품 사진 촬영 또는 선택">
-<label class="upload" for="photo" role="button" tabindex="0">📷 상품 촬영하기</label>
-<img id="preview" alt="선택한 상품 사진 미리보기">
-<button id="analyze" class="secondary" type="button" disabled>🔎 다시 인식하기</button>
+<header><h1>👁️ AI 눈도우미 4.0</h1><p class="intro">카메라 화면을 두 번 탭해 상품을 촬영하세요. 학습한 음료 8종 중 가장 가까운 상품을 찾아 음성으로 안내합니다.</p></header>
+<section class="card" aria-labelledby="guideTitle">
+<h2 id="guideTitle">사용 시작</h2>
+<button class="button secondary" id="guide" type="button">🔊 사용 방법 음성으로 듣기</button>
+<div class="status" role="status" aria-live="polite" aria-atomic="true" id="status">AI 모델을 준비하고 있습니다.</div>
+<p class="instructions">① 아래에서 카메라를 켭니다.<br>② 카메라 화면을 <strong>빠르게 두 번 탭</strong>하거나 <strong>촬영 버튼</strong>을 누릅니다.<br>③ 상품 인식 결과를 자동으로 안내합니다.</p>
+<button class="button" id="openCamera" type="button">📷 카메라 켜기</button>
+<div class="camera-idle" id="idleCamera">카메라를 켜면 이곳에 실시간 화면이 나옵니다.</div>
+<div class="capture-stage" id="captureStage" tabindex="0" role="button" aria-label="상품 촬영. 화면을 빠르게 두 번 탭하거나 이 항목을 실행하여 촬영합니다.">
+<video id="camera" autoplay playsinline muted aria-hidden="true"></video>
+<div class="camera-hint" aria-hidden="true">📸 화면을 빠르게 두 번 탭하여 촬영</div>
+</div>
+<button class="button hidden" id="captureButton" type="button">📸 상품 촬영하기 (VoiceOver 사용 가능)</button>
+<button class="button outline hidden" id="closeCamera" type="button">카메라 끄기</button>
+<p class="small">카메라 사용 권한은 처음 한 번 허용해야 할 수 있습니다. 카메라가 안 될 때는 아래의 대체 방법을 사용하세요.</p>
+<label class="button secondary" for="photo" id="fileLabel">🖼️ 사진 촬영·앨범에서 선택 (대체 방법)</label>
+<input id="photo" type="file" accept="image/*" capture="environment" class="hidden" aria-label="사진 촬영 또는 앨범에서 파일 선택">
+<canvas id="captureCanvas" width="448" height="448" aria-hidden="true"></canvas>
+<img id="snapshot" class="hidden" alt="촬영하거나 선택한 상품 사진 미리보기">
 </section>
-<section class="panel" aria-labelledby="resultTitle"><h2 id="resultTitle">상품 인식 결과</h2><div id="result" class="result" role="status" aria-live="polite" aria-atomic="true">사진을 선택해 주세요.</div><p id="detail"></p><p id="score" class="muted"></p>
-<button id="speak" class="secondary" type="button" disabled>🔊 결과 다시 듣기</button><button id="stop" class="outline" type="button">⏹ 음성 중지</button>
+<section class="card" aria-labelledby="resultTitle">
+<h2 id="resultTitle">상품 인식 결과</h2>
+<div id="result" class="result" role="status" aria-live="polite" aria-atomic="true">상품을 촬영해 주세요.</div>
+<p id="detail" class="result-detail"></p><p id="score" class="small"></p>
+<button id="repeat" class="button secondary" type="button" disabled>🔊 결과 다시 듣기</button>
+<button id="stop" class="button outline" type="button">⏹ 음성 중지</button>
+<label class="settings"><input type="checkbox" id="autoVoice" checked> 인식 결과 자동 음성 안내 켜기</label>
 </section>
-<section class="panel"><h2>앱처럼 사용하기</h2><p>아이폰 Safari에서 공유 버튼 → <strong>홈 화면에 추가</strong>를 누르면 홈 화면에서 바로 실행할 수 있습니다. 화면 읽기 기능인 VoiceOver도 사용할 수 있습니다.</p></section>
-<p class="warning"><strong>주의:</strong> 실습용 모델이므로 학습되지 않은 제품을 다른 음료로 잘못 인식할 수 있습니다. 알레르기 성분, 유통기한, 의약품 등 안전과 관련된 판단에 사용하지 마세요.</p>
-<footer>모델: Google Teachable Machine. 사진은 브라우저에서 분류하며 이 웹앱 자체는 사진을 서버로 업로드하지 않습니다. AI 모델 파일은 외부 서비스에서 불러옵니다. 최초 사용 시 인터넷 연결이 필요합니다.</footer>
+<section class="card" aria-labelledby="accessTitle"><h2 id="accessTitle">쉽게 실행하는 방법</h2><p>아이폰 Safari에서 <strong>공유 → 홈 화면에 추가</strong>를 선택하면 아이콘으로 실행할 수 있습니다. VoiceOver 사용자는 위의 <strong>카메라 켜기</strong>와 <strong>상품 촬영하기</strong> 버튼을 탐색하여 실행할 수 있습니다.</p></section>
+<p class="warning"><strong>중요:</strong> 학습한 음료 8종만 분류하는 <strong>실습용 프로토타입</strong>입니다. 학습하지 않은 제품도 임의의 음료로 잘못 분류할 수 있고, 높은 예측 점수도 정확성을 보장하지 않습니다. 의약품·알레르기 성분·유통기한 등 안전과 관련된 판단에 사용하지 마세요.</p>
+<footer>모델: Google Teachable Machine. 촬영 사진은 이 웹페이지 안에서 분석하며 앱 자체 서버에 업로드하지 않습니다. AI 라이브러리와 모델은 인터넷에서 불러옵니다. 카메라는 보안 연결(HTTPS)에서 작동합니다.</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
@@ -37,21 +52,34 @@
 const MODEL='https://teachablemachine.withgoogle.com/models/iDP6jSQd6/';
 const $=id=>document.getElementById(id);
 const descriptions={'코카콜라':'탄산음료입니다.','펩시':'탄산음료입니다.','칠성사이다':'탄산음료입니다.','스프라이트':'탄산음료입니다.','포카리스웨트':'이온음료입니다.','게토레이':'스포츠음료입니다.','환타 오렌지':'오렌지맛 탄산음료입니다.','밀키스':'우유 풍미의 탄산음료입니다.'};
-let model=null,ready=false,selected=false,lastSpeech='',objectUrl=null,started=false,working=false,seq=0;
-function setStatus(s){$('status').textContent=s}
-function speak(s){if(!('speechSynthesis' in window))return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='ko-KR';u.rate=.88;u.pitch=1;const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('ko'));if(voice)u.voice=voice;speechSynthesis.speak(u);return true}catch(e){console.warn(e);return false}}
-function showResult(title,detail='',score='',speech=''){$('result').textContent=title;$('detail').textContent=detail;$('score').textContent=score;lastSpeech=speech;$('speak').disabled=!speech}
-function updateButtons(){$('analyze').disabled=!ready||!selected||working;$('analyze').style.display=selected?'flex':'none'}
-async function load(){try{if(!window.tmImage||!window.tf)throw Error('AI 라이브러리 로딩 실패');model=await tmImage.load(MODEL+'model.json',MODEL+'metadata.json');ready=true;setStatus('준비 완료. 상품 촬영하기 버튼을 눌러주세요.');updateButtons();if(selected)analyze()}catch(e){console.error(e);setStatus('모델을 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.');showResult('모델 로딩 실패','인터넷 연결 또는 모델 주소를 확인해 주세요.')}}
-async function analyze(){if(!ready||!selected||working)return;working=true;const mySeq=seq;updateButtons();setStatus('상품을 분석하고 있습니다…');showResult('분석 중…');try{const preds=await model.predict($('preview'),false);if(mySeq!==seq)return;if(!preds?.length)throw Error('예측 결과 없음');preds.sort((a,b)=>b.probability-a.probability);const top=preds[0],second=preds[1];const score=Math.round(top.probability*100),gap=top.probability-(second?.probability||0),label=String(top.className).trim();let msg;if(top.probability>=.85&&gap>=.25){const detail=descriptions[label]||'학습된 상품으로 분류됐습니다.';msg=`${label} 제품으로 추정됩니다. ${detail} 실제 상품과 일치하는지 확인해 주세요.`;showResult(label,detail,`모델 예측 점수: ${score}% (실제 정확도 아님)`,msg);setStatus('상품 인식 완료. 음성으로 결과를 안내합니다.')}else{msg='상품을 확실하게 구별하지 못했습니다. 상품 정면이 잘 보이도록 다시 촬영해 주세요.';showResult('인식 불확실',msg,`최고 예측 점수: ${score}%`,msg);setStatus('인식 결과가 불확실합니다.')}if(started||document.visibilityState==='visible')speak(msg)}catch(e){console.error(e);if(mySeq===seq){showResult('인식 오류','다른 사진으로 다시 시도해 주세요.');setStatus('사진 분석 중 오류가 발생했습니다.');speak('인식 중 오류가 발생했습니다. 다시 촬영해 주세요.')}}finally{working=false;updateButtons()}}
-$('start').addEventListener('click',()=>{started=true;$('start').hidden=true;const msg=ready?'AI 눈도우미가 준비되었습니다. 상품 촬영하기 버튼을 눌러주세요.':'AI 눈도우미를 시작합니다. 모델을 준비하고 있습니다.';speak(msg)});
-$('photo').addEventListener('change',()=>{const f=$('photo').files?.[0];if(!f)return;seq++;selected=false;updateButtons();if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(f);showResult('사진을 불러오는 중입니다.');$('preview').onload=()=>{selected=true;updateButtons();if(ready)analyze();else{setStatus('AI 모델을 준비하고 있습니다. 잠시 기다려 주세요.');showResult('사진 준비 완료','모델이 준비되면 자동으로 분석합니다.')}};$('preview').onerror=()=>{showResult('사진을 열지 못했습니다.','다른 사진을 선택해 주세요.');setStatus('사진 불러오기 오류')};$('preview').src=objectUrl;$('preview').style.display='block';if('speechSynthesis' in window)speechSynthesis.cancel()});
-$('analyze').addEventListener('click',analyze);
-$('speak').addEventListener('click',()=>{if(lastSpeech)speak(lastSpeech)});
-$('stop').addEventListener('click',()=>{if('speechSynthesis' in window)speechSynthesis.cancel()});
-document.querySelector('.upload').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('photo').click()}});
-window.addEventListener('pagehide',()=>{if(objectUrl)URL.revokeObjectURL(objectUrl)});
-load();
+let model=null,ready=false,stream=null,working=false,lastSpeech='',pendingPhoto=false,requestId=0,voiceEnabled=true,hasSpoken=false;
+let lastTap=0,lastTapX=0,lastTapY=0;
+const canvas=$('captureCanvas'),ctx=canvas.getContext('2d',{willReadFrequently:true}),video=$('camera');
+function status(s){$('status').textContent=s}
+function result(title,detail='',score='',speech=''){$('result').textContent=title;$('detail').textContent=detail;$('score').textContent=score;lastSpeech=speech;$('repeat').disabled=!speech}
+function speak(message,force=false){if((!voiceEnabled&&!force)||!('speechSynthesis' in window))return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);u.lang='ko-KR';u.rate=.88;u.pitch=1;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang.toLowerCase().startsWith('ko'));if(v)u.voice=v;speechSynthesis.speak(u);return true}catch(e){console.warn('음성 재생 실패',e);return false}}
+function clearSpeech(){if('speechSynthesis' in window)speechSynthesis.cancel()}
+function updateCapture(){const can=!!stream&&!working;$('captureButton').disabled=!can;$('captureStage').setAttribute('aria-disabled',String(!can))}
+async function loadModel(){try{if(!window.tmImage||!window.tf)throw Error('AI 라이브러리를 불러오지 못했습니다');model=await tmImage.load(MODEL+'model.json',MODEL+'metadata.json');ready=true;status(stream?'AI 준비 완료. 화면을 두 번 탭해 촬영하세요.':'AI 준비 완료. 카메라 켜기 버튼을 눌러주세요.');if(pendingPhoto){pendingPhoto=false;await classify()}}catch(e){console.error(e);status('AI 모델 로딩 실패. 인터넷 연결 후 새로고침해 주세요.');result('모델을 불러오지 못했습니다','인터넷 연결과 모델 주소를 확인해 주세요.')}}
+function stopCamera(notify=true){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}video.srcObject=null;$('captureStage').classList.remove('active');$('captureButton').classList.add('hidden');$('closeCamera').classList.add('hidden');$('idleCamera').classList.remove('hidden');$('openCamera').textContent='📷 카메라 켜기';updateCapture();if(notify)status('카메라가 꺼졌습니다. 카메라 켜기 버튼을 눌러주세요.')}
+async function startCamera(){if(stream){status('카메라가 켜져 있습니다. 화면을 두 번 탭해 촬영하세요.');return}if(!navigator.mediaDevices?.getUserMedia){status('이 브라우저는 웹 카메라를 지원하지 않습니다. 사진 선택 기능을 이용해 주세요.');speak('카메라를 사용할 수 없습니다. 사진 촬영 또는 앨범 선택 버튼을 이용해 주세요.');return}try{status('카메라 사용 권한을 확인하고 있습니다.');const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:1280}}});stream=s;video.srcObject=s;await video.play();$('captureStage').classList.add('active');$('captureButton').classList.remove('hidden');$('closeCamera').classList.remove('hidden');$('idleCamera').classList.add('hidden');$('openCamera').textContent='📷 카메라 사용 중';status('카메라가 켜졌습니다. 상품을 비춘 뒤 화면을 빠르게 두 번 탭하거나 촬영 버튼을 누르세요.');updateCapture();speak('카메라가 켜졌습니다. 상품을 비춘 뒤 화면을 두 번 탭하거나 촬영 버튼을 눌러 주세요.')}catch(e){console.error(e);stopCamera(false);status('카메라를 켤 수 없습니다. Safari에서 카메라 권한을 확인하거나 사진 선택 기능을 이용해 주세요.');speak('카메라를 켤 수 없습니다. 사진 선택 기능을 이용해 주세요.')}}
+function drawSquare(source,w,h){const min=Math.min(w,h),sx=(w-min)/2,sy=(h-min)/2;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(source,sx,sy,min,min,0,0,canvas.width,canvas.height);$('snapshot').src=canvas.toDataURL('image/jpeg',.88);$('snapshot').classList.remove('hidden')}
+function capture(){if(!stream||working||!video.videoWidth){status('촬영할 수 없습니다. 카메라가 준비됐는지 확인해 주세요.');return}requestId++;drawSquare(video,video.videoWidth,video.videoHeight);pendingPhoto=true;status('사진을 촬영했습니다. 상품을 분석합니다.');result('분석 준비 중…');clearSpeech();if(ready){pendingPhoto=false;classify()}else status('사진 촬영 완료. AI 모델 준비 후 자동으로 분석합니다.')}
+async function classify(){if(!ready||working)return;working=true;updateCapture();const id=requestId;status('상품을 분석하고 있습니다.');result('분석 중…');try{const preds=await model.predict(canvas,false);if(id!==requestId)return;if(!preds||!preds.length)throw Error('예측 결과 없음');preds.sort((a,b)=>b.probability-a.probability);const top=preds[0],second=preds[1];const confidence=Math.round(top.probability*100),gap=top.probability-(second?.probability||0);const label=String(top.className).trim();let message;if(top.probability>=.85&&gap>=.25){const detail=descriptions[label]||'학습된 상품으로 분류됐습니다.';message=`${label} 제품으로 추정됩니다. ${detail} 실제 상품이 맞는지 확인해 주세요.`;result(label,detail,`모델 예측 점수 ${confidence}% · 실제 정답률이 아닙니다.`,message);status('인식 완료. 결과를 음성으로 안내합니다.')}else{message='상품을 확실하게 구별하지 못했습니다. 상품 정면을 비춘 뒤 다시 촬영해 주세요.';result('인식 불확실',message,`최고 예측 점수 ${confidence}% · 실제 정답률이 아닙니다.`,message);status('인식이 불확실합니다. 다시 촬영해 주세요.')}speak(message)}catch(e){console.error(e);if(id===requestId){const message='상품 인식 중 오류가 발생했습니다. 다시 촬영해 주세요.';result('인식 오류',message,'',message);status(message);speak(message)}}finally{working=false;updateCapture()}}
+$('guide').addEventListener('click',()=>{hasSpoken=true;speak('AI 눈도우미입니다. 먼저 카메라 켜기를 누르세요. 상품을 카메라로 비춘 뒤 화면을 빠르게 두 번 탭하거나 상품 촬영하기 버튼을 누르세요. 촬영하면 자동으로 상품을 분석하고 결과를 음성으로 알려드립니다.',true)});
+$('openCamera').addEventListener('click',startCamera);
+$('closeCamera').addEventListener('click',()=>stopCamera());
+$('captureButton').addEventListener('click',capture);
+$('captureStage').addEventListener('pointerup',e=>{if(!stream||working)return;const t=Date.now(),dx=Math.abs(e.clientX-lastTapX),dy=Math.abs(e.clientY-lastTapY);if(t-lastTap<450&&dx<95&&dy<95){lastTap=0;capture()}else{lastTap=t;lastTapX=e.clientX;lastTapY=e.clientY}});
+$('captureStage').addEventListener('click',e=>{if(e.detail===0)capture()});
+$('captureStage').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();capture()}});
+$('photo').addEventListener('change',()=>{const file=$('photo').files?.[0];if(!file)return;if(working){status('이전 상품을 분석 중입니다. 분석 후 다시 선택해 주세요.');return}const url=URL.createObjectURL(file),img=new Image();status('사진을 불러오는 중입니다.');img.onload=()=>{requestId++;drawSquare(img,img.naturalWidth,img.naturalHeight);URL.revokeObjectURL(url);pendingPhoto=true;result('사진 준비 완료','AI 모델로 분석합니다.');if(ready){pendingPhoto=false;classify()}else status('사진 준비 완료. AI 모델이 로딩되면 자동 분석합니다.');$('photo').value=''};img.onerror=()=>{URL.revokeObjectURL(url);status('사진을 열 수 없습니다. 다른 사진을 선택해 주세요.');$('photo').value=''};img.src=url});
+$('repeat').addEventListener('click',()=>{if(lastSpeech)speak(lastSpeech,true)});
+$('stop').addEventListener('click',clearSpeech);
+$('autoVoice').addEventListener('change',e=>{voiceEnabled=e.target.checked;if(!voiceEnabled)clearSpeech();status(voiceEnabled?'자동 음성 안내를 켰습니다.':'자동 음성 안내를 껐습니다. VoiceOver는 기기 설정을 따릅니다.')});
+window.addEventListener('pagehide',()=>{stopCamera(false);clearSpeech()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)stopCamera(false)});
+loadModel();
 })();
 </script>
 </body></html>
